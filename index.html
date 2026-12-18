@@ -76,7 +76,7 @@
             <img class="avatar avatar--rounded" src="images/avatar.png" srcset="images/avatar@2x.png 2x" alt="LittleLink" width="128" height="128" fetchpriority="high">
 
             <!-- Replace with your name or brand -->
-            <h1>FengNet</h1>
+            <h1>Feng's Links</h1>
 
             <!-- Add a short description about yourself or your brand -->
             <p>Hello!</p>
@@ -86,27 +86,56 @@
 
 
               <!-- GitHub -->
-              <a class="button button-github" href="#" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/github.svg" alt="GitHub Logo">GitHub</a>
+              <a class="button button-github" href="#" target="https://github.com/PRSXFENG" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/github.svg" alt="GitHub Logo">GitHub</a>
               
-              <!-- Generic Email -->
-              <a class="button button-default" href="#" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-email.svg" alt="Email Icon">Email Us</a>
-
-              <!-- Generic Email Alt -->
-              <a class="button button-default" href="#" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-email-alt.svg" alt="Email Icon">Email Us</a>
-
-              <!-- Generic Homepage -->
-              <a class="button button-default" href="#" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-homepage.svg" alt="Homepage Icon">Visit Homepage</a>
-
-             
+              <!-- Email (Anti-Bot Reveal + Copy) -->
+              <button id="email-btn" type="button" class="button button-default" style="cursor: pointer; border: none;">
+                <img class="icon" aria-hidden="true" src="images/icons/generic-email.svg" alt="Email Icon">
+                <span id="email-label">Email Me</span>
+              </button>
+                
+              <a class="button button-default" href="#" target="https://fengonthe.net/" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-homepage.svg" alt="Homepage Icon">Visit My Blog</a>
+              
               <!-- Generic Website -->
-              <a class="button button-default" href="#" target="_blank" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-website.svg" alt="Website Icon">Visit Website</a>
+              <a class="button button-default" href="#" target="https://fengonthe.net/extended-about-me" rel="noopener"><img class="icon" aria-hidden="true" src="images/icons/generic-website.svg" alt="Website Icon">About Me</a>
 
       </nav>
       </main>
 
+      <!-- Feel free to add your own footer information, including updating `privacy.html` to reflect how your LittleLink fork is set up -->
+      <footer>
+        <a>This is just a simple link hub to link to a few of my sites.</a>
+      </footer>
+
     </div>
   </div>
 
+<script>
+  // Generate in browser DevTools Console (F12):
+  // JSON.stringify("your.alias@domain.com".split("").map(c => c.charCodeAt(0)))
+  const emailCodes = [109,101,64,102,101,110,103,111,110,116,104,101,46,110,101,116];
+
+  const btn = document.getElementById("email-btn");
+  const label = document.getElementById("email-label");
+  let revealed = false;
+
+  btn.addEventListener("click", async () => {
+    const addr = String.fromCharCode(...emailCodes);
+    if (!revealed) {
+      label.textContent = addr;
+      revealed = true;
+    }
+    try {
+      await navigator.clipboard.writeText(addr);
+      label.textContent = addr + " (Copied!)";
+      setTimeout(() => { label.textContent = addr; }, 2000);
+    } catch {
+      // Fallback: address is already visible in the button to copy manually
+    }
+  });
+</script>
+  
+  
 </body>
 
 </html>
