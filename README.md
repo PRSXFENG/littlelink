@@ -1,3 +1,7 @@
+This is a personal fork of LitteLink for my own personal use at https://fengnet.cmd.page
+
+Please check out the original repo at https://github.com/sethcottle/littlelink
+
 ![Logo](https://cdn.cottle.cloud/GitHub/LittleLink/littlelink.gif)
 
 # LittleLink
